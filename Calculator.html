@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Calculator</title> 
+    <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+
+    <style>
+      body{
+        background-color: #202124;
+        color: white;
+        font-family: 'Roboto';
+        font-size: 8px;
+      }
+      .calculator{
+        width: max-content;
+        margin: 20px auto;
+      }
+
+      .displayresult 
+      {
+        border: 2px solid #4d4e51;
+        border-radius: 8px;
+        padding: 5px 10px;
+        margin-bottom: 10px;
+        margin-top: 50px;
+        text-align: right; 
+      }
+
+      .display1 {
+        font-size: 20px;
+        margin: 5px 0 0 0;
+        color: gray;
+      }
+
+      .display2 {
+        font-size: 30px;
+        margin: 0 0 5px 0; 
+      }
+      .calculator-grid{
+        display: grid;
+        grid-template-columns: repeat(7,80px);
+        gap: 5px;
+      }
+
+      .calculator-grid button{
+        height: 40px;
+        font-size: 16px;
+        cursor: pointer;
+        border-radius: 20px;
+        border: none;
+        font-family: 'Roboto';
+        font-size: 14px;
+        color: white;
+      }
+
+      .functions{
+        background-color: #35374B;
+      }
+      .number
+      {
+        background-color: #3B3C3F;
+      }
+      .equal{
+        background-color: #AECBFA;
+      }
+      .functions:hover
+      {
+        background-color: #4c4f68;
+      }
+      .number:hover
+      {
+        background-color: #56575c; 
+      }
+      .equal:hover
+      {
+        background-color: #879fc5;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="calculator">
+      <div class="displayresult">
+        <p class="display1 js-pre-calc">0</p>
+        <p class="display2 js-result-display">0</p>
+      </div>
+
+
+      <div class="calculator-grid">
+        <button class="functions" onclick="radian()">Rad</button>
+        <button class="functions" onclick="degree()">Deg</button>
+        <button class="functions" onclick="factorial()">x!</button>
+        <button class="functions" onclick="calculation('(')">&#x28</button>
+        <button class="functions" onclick="calculation(')')">&#x29</button>
+        <button class="functions" onclick="percent()">%</button>
+        <button class="functions" onclick="clearDisplay()">AC</button>
+
+        <button class="functions" onclick="calculation('2.71')">e</button>
+        <button class="functions" onclick="trig('sin')">sin</button>
+        <button class="functions" onclick="trig('ln')">ln</button>
+        <button class="number" onclick="calculation('7')">7</button>
+        <button class="number" onclick="calculation('8')">8</button>
+        <button class="number" onclick="calculation('9')">9</button>
+        <button class="functions" onclick="calculation(' / ')">&#xF7</button>
+
+        <button class="functions" onclick="calculation('3.14')">&pi;</button>
+        <button class="functions" onclick="trig('cos')">cos</button>
+        <button class="functions" onclick="trig('log')">log</button>
+        <button class="number" onclick="calculation('4')">4</button>
+        <button class="number" onclick="calculation('5')">5</button>
+        <button class="number" onclick="calculation('6')">6</button>
+        <button class="functions" onclick="calculation(' * ')">&times;</button>
+
+        <button class="functions" onclick="exp()">e<sup>x</sup></button>
+        <button class="functions" onclick="trig('tan')">tan</button>
+        <button class="functions" onclick="root()">&radic;</button>
+        <button class="number" onclick="calculation('1')">1</button>
+        <button class="number" onclick="calculation('2')">2</button>
+        <button class="number" onclick="calculation('3')">3</button>
+        <button class="functions" onclick="calculation(' - ')">-</button>
+
+        <button class="functions" onclick="trig('sec')">sec</button>
+        <button class="functions" onclick="trig('cosec')">cosec</button>
+        <button class="functions" onclick="trig('cot')">cot</button>
+        <button class="number" onclick="calculation('7')">0</button>
+        <button class="number" onclick="calculation('7')">.</button>
+        <button class="equal" onclick="result()">=</button>
+        <button class="functions" onclick="calculation(' + ')">+</button>
+      </div>
+    </div>
+
+    <script src="calculator.js"></script>
+  </body>
+</html>
